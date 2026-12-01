@@ -1,0 +1,25 @@
+services:
+  BKdb:
+    image: mysql:8.4
+    container_name: BKdb
+    restart: always
+    env_file: .env
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d
+      - db_data:/var/lib/mysql
+
+  web:
+    build: .
+    container_name: lab4php
+    restart: always
+    env_file: .env
+    depends_on:
+      - BKdb
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public:/var/www/html
+      - ./src:/var/www/src
+
+volumes:
+  db_data:
